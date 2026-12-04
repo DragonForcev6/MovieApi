@@ -1,0 +1,1050 @@
+{
+  "info": {
+    "_postman_id": "886442aa-e371-4639-b107-c94523b1d41b",
+    "name": "MovieApi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26911954"
+  },
+  "item": [
+    {
+      "name": "Base Request",
+      "item": [
+        {
+          "name": "movies",
+          "item": [
+            {
+              "name": "Create movie",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {\n    pm.response.to.have.status(201);\n});\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"title\": \"{{$randomFirstName}}\",\n    \"director\": \"{{$randomFullName}}\",\n    \"releaseYear\": 1970 \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get all movies",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get movie by id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/1",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete movie by id",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/41",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies",
+                    "41"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update all",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"title\": \"{{$randomFirstName}}\",\n    \"director\": \"{{$randomFullName}}\",\n    \"releaseYear\": 1971\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/44",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies",
+                    "44"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update by cherry picking",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"title\": \"Changed by PATCH-Request\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/44",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies",
+                    "44"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "users",
+          "item": [
+            {
+              "name": "Create user",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"User was created\", function () {\r\n    const user = pm.response.json();\r\n\r\n    pm.expect(user).to.have.property(\"id\");\r\n    pm.expect(user).to.have.property(\"username\");\r\n    pm.expect(user.username).to.eql(\"student1\");\r\n});\r\n\r\npm.test(\"Password is not returned\", function () {\r\n    const user = pm.response.json();\r\n\r\n    pm.expect(user).to.not.have.property(\"password\");\r\n    pm.expect(user).to.not.have.property(\"passwordHash\");\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"student1\",\r\n  \"password\": \"MyPassword123!\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/users",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "auth",
+          "item": [
+            {
+              "name": "Login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Login was successful\", function () {\r\n    const data = pm.response.json();\r\n\r\n    pm.expect(data.message).to.eql(\"Login successful.\");\r\n    pm.expect(data.user.username).to.eql(\"student1\");\r\n});\r\n\r\npm.test(\"Session cookie is returned\", function () {\r\n    const cookies = pm.response.headers.get(\"Set-Cookie\");\r\n\r\n    pm.expect(cookies).to.include(\"MovieApi.Session\");\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"student1\",\r\n  \"password\": \"MyPassword123!\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/auth/login",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"User is authenticated\", function () {\r\n    const data = pm.response.json();\r\n\r\n    pm.expect(data.authenticated).to.be.true;\r\n    pm.expect(data.user.username).to.eql(\"student1\");\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/auth/login",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Logout",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 204\", function () {\r\n    pm.response.to.have.status(204);\r\n});\r\n\r\npm.test(\"Response body is empty\", function () {\r\n    pm.expect(pm.response.text()).to.be.empty;\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/auth/login",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Senarios",
+      "item": [
+        {
+          "name": "Movie Lifecycle",
+          "item": [
+            {
+              "name": "01 - Get All Movies",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response is an array\", function () {\r\n    const data = pm.response.json();\r\n\r\n    pm.expect(data).to.be.an(\"array\");\r\n});\r\n\r\npm.test(\"Every movie has required properties\", function () {\r\n    const movies = pm.response.json();\r\n\r\n    movies.forEach(movie => {\r\n        pm.expect(movie).to.have.property(\"id\");\r\n        pm.expect(movie).to.have.property(\"title\");\r\n        pm.expect(movie).to.have.property(\"director\");\r\n        pm.expect(movie).to.have.property(\"releaseYear\");\r\n    });\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Create Test Movie",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 201\", function () {\n    pm.response.to.have.status(201);\n});\n\npm.test(\"Response contains created movie\", function () {\n    const movie = pm.response.json();\n\n    pm.expect(movie.title).to.eql(\"Postman Test Movie\");\n    pm.expect(movie.director).to.eql(\"Test Director\");\n    pm.expect(movie.releaseYear).to.eql(2020);\n    pm.expect(movie.id).to.be.a(\"number\");\n});\n\npm.test(\"Location header exists\", function () {\n    pm.expect(\n        pm.response.headers.has(\"Location\")\n    ).to.be.true;\n});\n\nif (pm.response.code === 201) {\n    const movie = pm.response.json();\n\n    if (Number.isInteger(movie.id) && movie.id > 0) {\n        pm.environment.set(\"movieId\", movie.id);\n    }\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"title\": \"Postman Test Movie\",\n    \"director\": \"Test Director\",\n    \"releaseYear\": 2020 \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Get Created Movie",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Correct movie was returned\", function () {\n    const movie = pm.response.json();\n\n    const expectedId =\n        Number(pm.environment.get(\"movieId\"));\n\n    pm.expect(movie.id).to.eql(expectedId);\n    pm.expect(movie.title).to.eql(\"Postman Test Movie\");\n    pm.expect(movie.releaseYear).to.eql(2020);\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/{{movieId}}",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies",
+                    "{{movieId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04 - Update Created Movie",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Movie was updated\", function () {\n    const movie = pm.response.json();\n\n    pm.expect(movie.title).to.eql(\"Updated Test Movie\");\n    pm.expect(movie.director).to.eql(\"Test Director\");\n    pm.expect(movie.releaseYear).to.eql(2021);\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"title\": \"Updated Test Movie\",\n    \"director\": \"Test Director\",\n    \"releaseYear\": 2021\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/{{movieId}}",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies",
+                    "{{movieId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05 - Patch Created Movie",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Only requested field was changed\", function () {\n    const movie = pm.response.json();\n\n    pm.expect(movie.releaseYear).to.eql(2022);\n\n    pm.expect(movie.title).to.eql(\"Updated Test Movie\");\n\n    pm.expect(movie.director).to.eql(\"Test Director\");\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"releaseYear\": 2022\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/{{movieId}}",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies",
+                    "{{movieId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "06 - Delete Created Movie",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 204\", function () {\n    pm.response.to.have.status(204);\n});\n\npm.test(\"Response body is empty\", function () {\n    pm.expect(pm.response.text()).to.be.empty;\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/{{movieId}}",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies",
+                    "{{movieId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "07 - Get Deleted Movie",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Deleted movie returns 404\", function () {\n    pm.response.to.have.status(404);\n});\n\npm.test(\"Error message is correct\", function () {\n    const data = pm.response.json();\n\n    pm.expect(data.message).to.eql(\"Movie not found.\");\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/{{movieId}}",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "movies",
+                    "{{movieId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Authentication Lifecycle",
+          "item": [
+            {
+              "name": "01 - Register New User",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"User registration returns 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"Correct user was created\", function () {\r\n    const user = pm.response.json();\r\n\r\n    pm.expect(user.username).to.eql(\r\n        pm.environment.get(\"testUsername\")\r\n    );\r\n\r\n    pm.expect(user.id).to.be.a(\"number\");\r\n});\r\n\r\npm.test(\"No password data is exposed\", function () {\r\n    const user = pm.response.json();\r\n\r\n    pm.expect(user).to.not.have.property(\"password\");\r\n    pm.expect(user).to.not.have.property(\"passwordHash\");\r\n});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "\r\nconst username = \"student_\" + pm.variables.replaceIn(\"{{$guid}}\")\r\n    .replaceAll(\"-\", \"\")\r\n    .substring(0, 20);\r\n\r\npm.environment.set(\"testUsername\", username);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"{{testUsername}}\",\r\n  \"password\": \"{{testPassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/users",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Register Duplicate User",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Duplicate username returns 409\", function () {\r\n    pm.response.to.have.status(409);\r\n});\r\n\r\npm.test(\"Correct error message\", function () {\r\n    const data = pm.response.json();\r\n\r\n    pm.expect(data.message).to.eql(\r\n        \"Username is already taken.\"\r\n    );\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"{{testUsername}}\",\r\n  \"password\": \"{{testPassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/users",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 – Check Login Before Authentication",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Unauthenticated request returns 401\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/auth/login",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04 – Login With Wrong Password",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Wrong password returns 401\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"{{testUsername}}\",\r\n  \"password\": \"WrongPassword123!\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/auth/login",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05 – Login Successfully",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Login returns 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Correct user is logged in\", function () {\r\n    const data = pm.response.json();\r\n\r\n    pm.expect(data.user.username).to.eql(\r\n        pm.environment.get(\"testUsername\")\r\n    );\r\n});\r\n\r\npm.test(\"Session cookie exists\", function () {\r\n    const cookie = pm.response.headers.get(\"Set-Cookie\");\r\n\r\n    pm.expect(cookie).to.include(\"MovieApi.Session\");\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"{{testUsername}}\",\r\n  \"password\": \"{{testPassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/auth/login",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "06 – Check Authenticated User",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Correct session user\", function () {\r\n    const data = pm.response.json();\r\n\r\n    pm.expect(data.authenticated).to.be.true;\r\n\r\n    pm.expect(data.user.username).to.eql(\r\n        pm.environment.get(\"testUsername\")\r\n    );\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/auth/login",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "07 – Logout",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Logout returns 204\", function () {\r\n    pm.response.to.have.status(204);\r\n});\r\n\r\npm.test(\"Response is empty\", function () {\r\n    pm.expect(pm.response.text()).to.be.empty;\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/auth/login",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "08 – Verify Logged Out",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Session is no longer authenticated\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/auth/login",
+                  "host": [
+                    "{{Base_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Movie Validation",
+          "description": "Felfall: API:et ska svara med rätt felkod när indata är ogiltig.",
+          "item": [
+            {
+              "name": "01 - Get Movie With Id 0",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Error message is returned\", function () {\r\n    pm.expect(pm.response.json()).to.have.property(\"message\");\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/0",
+                  "host": ["{{Base_URL}}"],
+                  "path": ["api", "movies", "0"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Get Movie That Does Not Exist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/999999999",
+                  "host": ["{{Base_URL}}"],
+                  "path": ["api", "movies", "999999999"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Create Movie Without Title",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\": \"\",\r\n    \"director\": \"Linus Dev\",\r\n    \"releaseYear\": 2000\r\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies",
+                  "host": ["{{Base_URL}}"],
+                  "path": ["api", "movies"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04 - Create Movie With Too Old Year",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\": \"För gammal film\",\r\n    \"director\": \"Linus Dev\",\r\n    \"releaseYear\": 1887\r\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies",
+                  "host": ["{{Base_URL}}"],
+                  "path": ["api", "movies"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05 - Delete Movie With Text Id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/abc",
+                  "host": ["{{Base_URL}}"],
+                  "path": ["api", "movies", "abc"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "06 - Update Movie That Does Not Exist",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\": \"Finns inte\",\r\n    \"director\": \"Linus Dev\",\r\n    \"releaseYear\": 2000\r\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/999999999",
+                  "host": ["{{Base_URL}}"],
+                  "path": ["api", "movies", "999999999"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "07 - Patch Movie With Too Old Year",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"releaseYear\": 1000\r\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{Base_URL}}/api/movies/1",
+                  "host": ["{{Base_URL}}"],
+                  "path": ["api", "movies", "1"]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "movieId",
+      "value": ""
+    }
+  ]
+}
