@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Workflowen får bara LÄSA koden i repot, inte ändra något
+# (inga pushar, inga ändringar i issues/PR:er osv).
+permissions:
+  contents: read
+
+jobs:
+  # ---------------------------------------------------------------
+  # Jobb 0: Leta efter läckta hemligheter (lösenord, nycklar, tokens)
+  # ---------------------------------------------------------------
+  gitleaks:
+    name: Gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    # Fortfarande bara läsrättigheter. pull-requests: read behövs
+    # för att Gitleaks ska kunna lista vilka commits en PR innehåller.
+    permissions:
+      contents: read
+      pull-requests: read
+
+    steps:
+      - name: Hämta koden (hela historiken)
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # Gitleaks skannar alla commits, inte bara den senaste
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false   # kräver skrivrättighet, så vi stänger av det
+
+  # ---------------------------------------------------------------
+  # Jobb 1: Bygg och kör enhetstester (ingen databas behövs)
+  # ---------------------------------------------------------------
+  unit-tests:
+    name: Enhetstester
+    runs-on: ubuntu-latest
+    timeout-minutes: 10   # avbryt om något hänger sig
+
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v4
+
+      - name: Installera .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Återställ paket
+        run: dotnet restore MovieApi.slnx
+
+      - name: Bygg
+        run: dotnet build MovieApi.slnx --no-restore --configuration Release
+
+      - name: Kör enhetstester
+        run: dotnet test MovieApi.slnx --no-build --configuration Release
+
+  # ---------------------------------------------------------------
+  # Jobb 2: Starta API:et mot en riktig MySQL och kör Postman-tester
+  # ---------------------------------------------------------------
+  postman-tests:
+    name: Postman-tester
+    runs-on: ubuntu-latest
+    timeout-minutes: 15   # lite längre, MySQL och API:et ska startas först
+    needs: unit-tests     # körs bara om enhetstesterna gick igenom
+
+    # En tillfällig MySQL-databas som bara finns under testkörningen.
+    # Lösenordet är bara för den här testdatabasen, inte ditt riktiga.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci_test_password
+          MYSQL_DATABASE: movie_api
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -pci_test_password"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      # Ersätter anslutningssträngen i appsettings.Development.json
+      ConnectionStrings__MovieApi: "Server=127.0.0.1;Port=3306;Database=movie_api;User ID=root;Password=ci_test_password;"
+      BASE_URL: http://localhost:5224
+
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v4
+
+      - name: Installera .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Installera Node.js (för Newman)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Skapa tabeller och testdata
+        run: mysql -h 127.0.0.1 -P 3306 -u root -pci_test_password movie_api < Database/schema.sql
+
+      - name: Bygg API:et
+        run: dotnet build MovieApi --configuration Release
+
+      - name: Starta API:et i bakgrunden
+        run: |
+          nohup dotnet run --project MovieApi --configuration Release --no-build \
+            --urls "$BASE_URL" > api.log 2>&1 &
+
+      - name: Vänta tills API:et svarar
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf "$BASE_URL/api/health/db" > /dev/null; then
+              echo "API:et och databasen är igång."
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "API:et startade inte i tid."
+          cat api.log
+          exit 1
+
+      - name: Kör Postman-tester med Newman
+        run: |
+          npx --yes newman run MovieApi/Postman/MovieApi.postman_collection.json \
+            -e MovieApi/Postman/MovieApiEnv.postman_environment.json \
+            --env-var "Base_URL=$BASE_URL" \
+            --env-var "testPassword=TestLosenord123!" \
+            --folder "Senarios" \
+            --timeout-request 10000
+
+      - name: Visa API-loggen om något gick fel
+        if: failure()
+        run: cat api.log
