@@ -13,6 +13,32 @@ permissions:
 
 jobs:
   # ---------------------------------------------------------------
+  # Jobb 0: Leta efter läckta hemligheter (lösenord, nycklar, tokens)
+  # ---------------------------------------------------------------
+  gitleaks:
+    name: Gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    # Fortfarande bara läsrättigheter. pull-requests: read behövs
+    # för att Gitleaks ska kunna lista vilka commits en PR innehåller.
+    permissions:
+      contents: read
+      pull-requests: read
+
+    steps:
+      - name: Hämta koden (hela historiken)
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # Gitleaks skannar alla commits, inte bara den senaste
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false   # kräver skrivrättighet, så vi stänger av det
+
+  # ---------------------------------------------------------------
   # Jobb 1: Bygg och kör enhetstester (ingen databas behövs)
   # ---------------------------------------------------------------
   unit-tests:
